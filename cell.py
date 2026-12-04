@@ -65,7 +65,7 @@ class Cell:
         '''
 
 '''
-Small window displaying the number, red outline, and skecthed subnumber
+Small window displaying the number, a selected cell, and skecthed subnumber
 Frontend should use this to test any changes, just run cell.py and use it to see what was changed
 '''
 
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     pygame.display.set_caption("Cell Test")
     clock = pygame.time.Clock()
 
-    # a fixed clue (6), an editable empty cell (0), and another editable cell
+    # a fixed clue (6), red outline (0), and another editable cell
     clue_cell = Cell(6, row=0, col=0, screen=test_screen)
     empty_cell = Cell(0, row=1, col=1, screen=test_screen)
     sketch_cell = Cell(0, row=2, col=2, screen=test_screen)
@@ -90,20 +90,6 @@ if __name__ == "__main__":
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-            elif event.type == pygame.KEYDOWN:
-                active = cells[selected_index]
-                if event.key == pygame.K_TAB:
-                    active.selected = False
-                    selected_index = (selected_index + 1) % len(cells)
-                    cells[selected_index].selected = True
-                elif event.key == pygame.K_s:
-                    active.set_sketched_value(4)
-                elif event.key == pygame.K_c:
-                    active.set_cell_value(9)
-                elif event.key == pygame.K_BACKSPACE:
-                    active.set_cell_value(0)
-                    active.set_sketched_value(0)
-
         test_screen.fill((230, 230, 230))
         for cell in cells:
             cell.draw()
