@@ -214,7 +214,14 @@ class SudokuGenerator:
 	Return: None
     '''
     def remove_cells(self):
-        pass
+        cells=[]
+        for x in range(0,8):
+            for y in range(0,8):
+                cells.append((x,y))
+        for i in range(self.removed_cells):
+            ran=random.randint(0,len(cells)-1)
+            self.board[cells[ran][0]][cells[ran][1]]=0
+
 
 '''
 DO NOT CHANGE
