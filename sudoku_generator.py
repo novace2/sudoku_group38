@@ -62,8 +62,7 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def valid_in_row(self, row, num):
-        row=self.board[(row-1)*9+1,row*9]
-        if num in row:
+        if num in self.board[row]:
             return False
         else:
             return True
