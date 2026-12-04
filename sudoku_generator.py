@@ -131,7 +131,12 @@ class SudokuGenerator:
 	Return: None
     '''
     def fill_box(self, row_start, col_start):
-        pass
+        bag=[1,2,3,4,5,6,7,8,9]
+        for row in range(row_start,row_start+3):
+            for col in range(col_start,col_start+3):
+                ran=random.randint(1,len(bag))
+                self.board[row][col]=bag[ran]
+                bag.pop(ran)
     
     '''
     Fills the three boxes along the main diagonal of the board
