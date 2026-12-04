@@ -36,7 +36,10 @@ class SudokuGenerator:
 	Return: list[list]
     '''
     def get_board(self):
-        return self.board
+        board=[]
+        for row in self.board:
+            board=board+row
+        return board
 
     '''
 	Displays the board to the console
