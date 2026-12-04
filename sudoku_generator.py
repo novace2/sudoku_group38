@@ -7,6 +7,19 @@ https://www.geeksforgeeks.org/program-sudoku-generator/
 """
 
 class SudokuGenerator:
+    def __init__(self,difficulty,board):
+        self.row_length=9
+        self.box_length=3
+        self.board=board
+        if difficulty=="easy":
+            self.removed_cells=30
+        elif difficulty=="medium":
+            self.removed_cells=40
+        elif difficulty=="hard":
+            self.removed_cells=50
+        else:
+            raise ValueError
+
     '''
 	create a sudoku board - initialize class variables and set up the 2D board
 	This should initialize:
