@@ -10,7 +10,7 @@ class SudokuGenerator:
     def __init__(self,length=9,removed_cells):
         self.row_length=length
         self.box_length=length**0.5
-        self.board=[]
+        self.board=[[0*length]*length]
         self.removed_cells=removed_cells
 
     '''
