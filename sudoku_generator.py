@@ -134,7 +134,7 @@ class SudokuGenerator:
         bag=[1,2,3,4,5,6,7,8,9]
         for row in range(row_start,row_start+3):
             for col in range(col_start,col_start+3):
-                ran=random.randint(1,len(bag))
+                ran=random.randint(0,len(bag)-1)
                 self.board[row][col]=bag[ran]
                 bag.pop(ran)
     
