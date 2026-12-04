@@ -98,7 +98,7 @@ class SudokuGenerator:
     def valid_in_box(self, row_start, col_start, num):
         box=[]
         for row in range(row_start,row_start+3):
-            box=box+self.board[col_start:col_start+2]
+            box=box+self.board[row][col_start:col_start+2]
         if num in box:
             return False
         else:
