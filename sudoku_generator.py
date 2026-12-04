@@ -78,11 +78,10 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def valid_in_col(self, col, num):
-        column=self.board[::col]
-        if num in column:
-            return False
-        else:
-            return True
+        for row in self.board:
+            if row[col]==num:
+                return False
+        return True
 
     '''
 	Determines if num is contained in the 3x3 box specified on the board
