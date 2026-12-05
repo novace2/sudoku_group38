@@ -7,10 +7,10 @@ https://www.geeksforgeeks.org/program-sudoku-generator/
 """
 
 class SudokuGenerator:
-    def __init__(self,length,removed_cells):
+    def __init__(self,length=9,removed_cells):
         self.row_length=length
-        self.box_length=int(length**0.5)
-        self.board=[[0] * length for _ in range(length)]
+        self.box_length=length**0.5
+        self.board=[[0*length]*length]
         self.removed_cells=removed_cells
 
     '''
@@ -115,9 +115,7 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def is_valid(self, row, col, num):
-        boxrow=row//3*3
-        boxcol=col//3*3
-        if self.valid_in_row(row,num) and self.valid_in_col(col,num) and self.valid_in_box(boxrow,boxcol,num):
+        if self.valid_in_row(row,num) and self.valid_in_col(col,num) and self.valid_in_box():
             return True
         else:
             return False
@@ -243,5 +241,7 @@ Return: list[list] (a 2D Python list to represent the board)
 def generate_sudoku(size, removed):
     sudoku = SudokuGenerator(size, removed)
     sudoku.fill_values()
+    board = sudoku.get_board()
     sudoku.remove_cells()
-    return sudoku.board
+    board = sudoku.get_board()
+    return board

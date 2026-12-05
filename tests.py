@@ -1,10 +1,7 @@
 import unittest
 from sudoku_generator import *
 
-#This is just a file to run random test code in. You can code proper unit tests if you want but I didn't feel like it.
-
-testBoard=generate_sudoku(9,40)
-print(testBoard)
+testBoard=generate_sudoku([])
 
 
 # class MyTestCase(unittest.TestCase):
