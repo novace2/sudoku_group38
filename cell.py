@@ -69,6 +69,17 @@ Small window displaying the number, a selected cell, and skecthed subnumber
 Frontend should use this to test any changes, just run cell.py and use it to see what was changed
 '''
 
+class Board:
+    def __init__(self, width, height, screen, difficulty):
+        self.width=width
+        self.height=height
+        self.screen=screen
+        self.difficulty=difficulty
+
+
+
+
+
 if __name__ == "__main__":
     pygame.init()
     test_screen = pygame.display.set_mode((300, 300))
