@@ -81,6 +81,8 @@ if __name__ == "__main__":
     sketch_cell = Cell(0, row=2, col=2, screen=test_screen)
     sketch_cell.set_sketched_value(7)
 
+
+
     cells = [clue_cell, empty_cell, sketch_cell]
     selected_index = 1
     cells[selected_index].selected = True
