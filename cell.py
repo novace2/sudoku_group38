@@ -1,4 +1,5 @@
 import pygame
+from sudoku_generator import generate_sudoku
 
 class Cell:
 
@@ -74,7 +75,28 @@ class Board:
         self.width=width
         self.height=height
         self.screen=screen
-        self.difficulty=difficulty
+        self.cells=self.generate_board(difficulty)
+
+    def generate_board(self,difficulty):
+        if difficulty=="easy":
+            removed=40
+        elif difficulty=="medium":
+            removed=50
+        elif difficulty=="hard":
+            removed=60
+        else:
+            raise ValueError
+        board=generate_sudoku(9,removed)
+        print(board)
+        cells=[]
+        for row in range(0,self.height-1):
+            for col in range(0,self.width-1):
+                cells.append(Cell(board[row][col],row,col,self.screen))
+        return cells
+
+    def draw(self):
+        for cell in self.cells:
+            cell.draw()
 
 
 
